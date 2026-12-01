@@ -1,34 +1,26 @@
-'''
-all the neighbors should have same color
-'''
-
 class Solution:
     def maximumSubtreeSize(self, edges: List[List[int]], colors: List[int]) -> int:
         adjList = collections.defaultdict(list)
-        for s, e in edges:
-            adjList[s].append(e)
-            adjList[e].append(s)
-
+        for u, v in edges:
+            adjList[u].append(v)
+            adjList[v].append(u)
+        max_size = 1
         visited = set()
-        self.max = 1
 
         def dfs(node):
-            parentColor = colors[node]
-            subtreeNodes = 1        # include parent
-            parentMatch = True
+            nonlocal max_size
+            count = 1
             visited.add(node)
+            parent_color = colors[node]
             for nbr in adjList[node]:
-                if nbr not in visited:
-                    cNodes, cColor = dfs(nbr)
-                    if cNodes > 0 and cColor == parentColor:
-                        subtreeNodes += cNodes
-                    else:
-                        parentMatch = False
-
-            if parentMatch == True:
-                self.max = max(self.max, subtreeNodes)
-                return subtreeNodes, parentColor
-            return -1, parentColor
+                if nbr in visited:
+                    continue
+                c, color = dfs(nbr)
+                if color != parent_color:
+                    count = -inf
+                count += c
+            max_size = max(max_size, count)
+            return count, parent_color
 
         dfs(0)
-        return self.max
+        return max_size
