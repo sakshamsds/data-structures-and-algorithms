@@ -1,7 +1,7 @@
 class Cashier:
 
     def __init__(self, n: int, discount: int, products: list[int], prices: list[int]):
-        self.store = {product: price for product, price in zip(products, prices)}
+        self.store = dict(zip(products, prices))
         self.n = n
         self.discount = discount
         self.customerNumber = 0
