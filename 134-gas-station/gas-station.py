@@ -1,11 +1,19 @@
-class Solution:
-    def canCompleteCircuit(self, gas: List[int], cost: List[int]) -> int:
-        start, prefix, total = 0, 0, 0
-        for i in range(len(gas)):
-            total += gas[i] - cost[i]
-            prefix += gas[i] - cost[i]
-            if prefix < 0:
-                prefix = 0
-                start = i + 1
+'''
+    1   2   3   4   5
+    3   4   5   1   2
+   -2  -2  -2   3   3
+'''
 
-        return start if total >= 0 else -1
+class Solution:
+    def canCompleteCircuit(self, gas: list[int], cost: list[int]) -> int:
+        if sum(cost) > sum(gas):
+            return -1
+
+        start, curTank = 0, 0
+        for i in range(len(gas)):
+            curTank += gas[i] - cost[i]
+            if curTank < 0:
+                start = i + 1
+                curTank = 0
+
+        return start
