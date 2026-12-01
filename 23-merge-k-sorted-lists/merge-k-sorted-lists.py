@@ -3,31 +3,25 @@
 #     def __init__(self, val=0, next=None):
 #         self.val = val
 #         self.next = next
-
-
-# Write comparator for heap node
-class HeapNode:
-    def __init__(self, node):
-        self.node = node
-
-    def __lt__(self, other):
-        return self.node.val < other.node.val
-
 class Solution:
     def mergeKLists(self, lists: list[ListNode | None]) -> ListNode | None:
-        heap = []
-        for l in lists:
-            if l:
-                heapq.heappush(heap, HeapNode(l))
+        # heap node.val, idx (to break the comparator), node
+        # TC - O(L*N*logL)
+        # SC - O(L)
 
-        dummy = ListNode(-1)
+        minHeap = []
+
+        for i, ll in enumerate(lists):
+            if ll:
+                heapq.heappush(minHeap, (ll.val, i, ll))
+
+        dummy = ListNode(-1, None)
         cur = dummy
-        while heap:
-            min_node = heapq.heappop(heap).node
-            cur.next = min_node
-            if min_node.next:
-                heapq.heappush(heap, HeapNode(min_node.next))
-            cur = min_node
+        while minHeap:
+            val, idx, node = heapq.heappop(minHeap)
+            cur.next = node
+            cur = node
+            if node.next:
+                heapq.heappush(minHeap, (node.next.val, idx, node.next))
 
         return dummy.next
-
