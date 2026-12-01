@@ -8,35 +8,22 @@ class Solution:
     def countUnivalSubtrees(self, root: TreeNode | None) -> int:
         count = 0
 
-        def dfs(node):      # validSubtree, val
+        def dfs(node):  # is valid
             nonlocal count
             if not node:
-                return True, inf
+                return True
 
-            leftSame, leftVal = dfs(node.left)
-            rightSame, rightVal = dfs(node.right)
+            leftValid = dfs(node.left)
+            rightValid = dfs(node.right)
 
-            if leftVal == inf and rightVal == inf:  # leaf node
+            if leftValid and rightValid:
+                if node.left and node.left.val != node.val:
+                    return False
+                if node.right and node.right.val != node.val:
+                    return False
                 count += 1
-                return True, node.val
-
-            if leftVal == inf:
-                if rightSame and rightVal == node.val:
-                    count += 1
-                    return True, node.val
-                return False, node.val
-
-            if rightVal == inf:
-                if leftSame and leftVal == node.val:
-                    count += 1
-                    return True, node.val
-                return False, node.val
-
-            if leftSame and rightSame and leftVal == rightVal and leftVal == node.val:
-                count += 1
-                return True, node.val
-
-            return False, node.val
+                return True
+            return False
 
         dfs(root)
         return count
