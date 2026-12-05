@@ -6,7 +6,7 @@ class Solution:
         # merge intervals
         count = 0
         prevEnd = -float('inf')
-        print(intervals)
+        # print(intervals)
         for i, (start, end) in enumerate(intervals):
             if prevEnd < end:
                 prevEnd = end
