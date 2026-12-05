@@ -1,18 +1,14 @@
 class Solution:
     def canSeePersonsCount(self, heights: list[int]) -> list[int]:
-        res = []
-        stack = []
-        for h in heights[::-1]:
-            cnt = 0
-            while stack and stack[-1] < h:
-                cnt += 1
+        # we are only looking at the right
+        N = len(heights)
+        stack = []      # look towards right
+        res = [0] * N
+        for i in range(N - 1, -1, -1):
+            pops = 0
+            while stack and stack[-1] <= heights[i]:
                 stack.pop()
-
-            if stack:
-                cnt += 1
-            
-            stack.append(h)
-            res.append(cnt)
-
-        return res[::-1]
-        
+                pops += 1
+            res[i] = pops + 1 if stack else pops
+            stack.append(heights[i])
+        return res
