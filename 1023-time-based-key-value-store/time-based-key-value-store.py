@@ -7,13 +7,12 @@ class TimeMap:
         self.store[key].append((timestamp, value))
 
     def get(self, key: str, timestamp: int) -> str:
-        if key not in self.store:
-            return ""
-        idx = bisect.bisect_right(self.store[key], timestamp, key=lambda x:x[0])
+        values = self.store[key]
+        idx = bisect.bisect_right(values, timestamp, key=lambda x:x[0])
         idx -= 1
         if idx == -1:
             return ""
-        return self.store[key][idx][1]
+        return values[idx][1]
 
 
 # Your TimeMap object will be instantiated and called as such:
