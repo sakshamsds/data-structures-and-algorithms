@@ -1,11 +1,10 @@
 class Solution:
     def countVowels(self, word: str) -> int:
-        contribution = 0
         total = 0
+        n = len(word)
 
         for i, c in enumerate(word):
             if c in 'aeiou':
-                total += i + 1      # contribution to previous substrings
-            contribution += total   # contribution to main
+                total += (i + 1) * (n - i)    # pick left and right ptr and make a substring
 
-        return contribution
+        return total
